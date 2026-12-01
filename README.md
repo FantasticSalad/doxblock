@@ -48,14 +48,16 @@ mentions your home folder:
     echo "notes are in $HOME/notes" > doxblock-test.txt
     git add doxblock-test.txt
     git commit -m "doxblock test"
-    git push
+    git push --dry-run
 
-The push is refused with a line like `3c9d2a1 doxblock-test.txt:1: home folder path`. Drop the
-test commit with `git reset HEAD~1` and delete `doxblock-test.txt`; anything else you were working
-on stays as it was. Then ask Claude to push something with a problem in it, and watch it fix the
-commit instead of skipping the check.
+`--dry-run` runs the same check as a real push but sends nothing, so the test can't publish your
+home folder even if the hook isn't working yet. The push is refused with a line like
+`3c9d2a1 doxblock-test.txt:1: home folder path`. Drop the test commit with `git reset HEAD~1` and
+delete `doxblock-test.txt`; anything else you were working on stays as it was. Then ask Claude to
+push something with a problem in it, and watch it fix the commit instead of skipping the check.
 
-If the push went through, run `doctor` (say "check doxblock") to see what's missing.
+If git lists what it would have pushed instead of refusing, the hook isn't in place: run `doctor`
+(say "check doxblock") to see what's missing.
 
 ## What it never does
 

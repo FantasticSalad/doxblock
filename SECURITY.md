@@ -85,6 +85,19 @@ vulnerability"), not a public issue.
 
 ## Decision log
 
+### 0.1.1: the README's test push is a dry run
+
+- **Problem.** The README's way to see a refusal was a commit that names your home folder,
+  followed by a real `git push` to one of your public repos. If setup had failed without anyone
+  noticing, that push would publish the very detail doxblock exists to keep out.
+- **Options.** Keep the real push and warn about it; test against a local bare repo, which
+  doxblock doesn't treat as public; or use `git push --dry-run`.
+- **Decision.** `git push --dry-run`. Git runs the pre-push hook for a dry run, so the check and
+  its refusal are the same, and nothing is sent either way.
+- **Verification.** On git 2.55 with the hook installed, a dry-run push to a public GitHub repo
+  of a commit whose message named the home folder was refused with the same findings as a real
+  push, and the remote's main didn't change.
+
 ### 0.1.0: a step that fails inside the scan refuses the push
 
 - **Problem.** CI's second Windows pass runs from a temporary folder written with backslashes

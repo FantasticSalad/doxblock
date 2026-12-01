@@ -30,7 +30,7 @@ export LC_ALL=C
 # A replace ref would make git show one thing here while the push sends another.
 export GIT_NO_REPLACE_OBJECTS=1
 
-DOXBLOCK_VERSION=0.1.0
+DOXBLOCK_VERSION=0.1.1
 SELF_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 # shellcheck source=config.sh
 . "$SELF_DIR/config.sh" || { printf 'doxblock: config.sh is missing beside %s\n' "$0" >&2; exit 2; }
