@@ -1,0 +1,15 @@
+{
+  "name": "doxblock",
+  "owner": {
+    "name": "FantasticSalad"
+  },
+  "description": "doxblock keeps your personal details out of your public repos, one refused push at a time.",
+  "plugins": [
+    {
+      "name": "doxblock",
+      "source": "./",
+      "description": "Refuses a push to a public GitHub repo when a commit carries your real email, your name, a private repo's name or a path off your own machine, whoever typed the push.",
+      "category": "security"
+    }
+  ]
+}

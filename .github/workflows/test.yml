@@ -1,0 +1,55 @@
+name: test
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    # A pull request from a branch of this repository was already tested by its push.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository
+    strategy:
+      fail-fast: false
+      matrix:
+        # macOS runs its system bash 3.2, the oldest the scripts support. Windows runs Git Bash.
+        # Hosted macOS and Windows runners count ten and two times against a private
+        # repository's free minutes, so in a private repository every push runs Linux only; run
+        # all three by hand (Actions, Run workflow) before a release. A public repository runs
+        # all three every time, free.
+        os: ${{ fromJSON((github.event_name == 'workflow_dispatch' || !github.event.repository.private) && '["ubuntu-latest", "macos-latest", "windows-latest"]' || '["ubuntu-latest"]') }}
+    runs-on: ${{ matrix.os }}
+    env:
+      DOXBLOCK_NETWORK_TESTS: "1"
+      DOXBLOCK_REQUIRE_HOOK_TESTS: "1"
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: use the system bash 3.2 on macOS, not Homebrew's
+        if: runner.os == 'macOS'
+        run: echo /bin >> "$GITHUB_PATH"
+      - name: versions
+        shell: bash
+        run: |
+          bash --version | head -n 1
+          git --version
+          grep --version | head -n 1 || true
+          awk --version 2>/dev/null | head -n 1 || awk -W version 2>/dev/null | head -n 1 || true
+      - name: tests
+        shell: bash
+        run: bash tests/run-all.sh
+      # Windows profile folders often have a space or an apostrophe. Run the suite again from
+      # such a folder. Windows only, to save minutes.
+      - name: tests from a path with a space and an apostrophe
+        if: runner.os == 'Windows'
+        shell: bash
+        run: |
+          odd="$RUNNER_TEMP/o'brien dir"
+          mkdir -p "$odd/tmp"
+          cp -R . "$odd/dx"
+          cd "$odd/dx"
+          TMPDIR="$odd/tmp" bash tests/run-all.sh
