@@ -8,7 +8,7 @@
 set -u
 HERE=$(cd "$(dirname "$0")" && pwd)
 status=0
-for t in doxblock.test.sh install.test.sh hooks.test.sh public-scan.sh; do
+for t in frontmatter.test.sh doxblock.test.sh install.test.sh hooks.test.sh public-scan.sh; do
   printf '\n### %s\n' "$t"
   bash "$HERE/$t" || status=1
 done

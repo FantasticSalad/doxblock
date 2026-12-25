@@ -1,7 +1,7 @@
 {
   "name": "doxblock",
   "displayName": "doxblock",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Refuses a push to a public GitHub repo when a commit carries your real email, your name, a private repo's name or a path off your own machine. Git runs it on every push, so it doesn't matter whether you typed the push or an agent did, and the agent doesn't get to talk its way round it with --no-verify.",
   "author": {
     "name": "FantasticSalad"
